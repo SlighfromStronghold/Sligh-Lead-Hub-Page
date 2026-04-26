@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sligh from Stronghold — Free Roof Inspection · Lakeland, FL</title>
+<meta name="description" content="I'm Sligh with Stronghold Roofing. I noticed something on your roof — let's take a look. Free inspection, zero pressure. Lakeland, FL." />
+<meta name="theme-color" content="#041F5C" />
+
+<link rel="icon" type="image/png" href="assets/icon-mark.png" />
+
+<!-- Fonts: Stronghold design system pairing -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<!-- Lucide icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+  /* =========================================================
+     Stronghold tokens (inlined — single-file deploy)
+     ========================================================= */
+  :root {
+    --sh-red:      #F02828;
+    --sh-red-600:  #D41F1F;
+    --sh-red-700:  #B01818;
+    --sh-red-100:  #FDECEC;
+    --sh-red-50:   #FFF5F5;
+
+    --sh-blue:     #0838A0;
+    --sh-blue-600: #062C80;
+    --sh-blue-700: #041F5C;
+    --sh-blue-100: #E6EBF6;
+    --sh-blue-50:  #F3F6FC;
+
+    --sh-ink:      #0B1220;
+    --sh-ink-2:    #2B3345;
+    --sh-ink-3:    #5A6478;
+    --sh-ink-4:    #8A93A5;
+    --sh-line:     #D9DEE8;
+    --sh-line-2:   #EAEEF5;
+    --sh-bg:       #FFFFFF;
+    --sh-bg-soft:  #F6F8FC;
+    --sh-bg-sand:  #F4EFE6;
+
+    --sh-success:  #1E8E3E;
+    --sh-warning:  #E8A300;
+
+    --sh-font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+    --sh-font-body:    "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --sh-shadow-sm:  0 1px 2px rgba(11,18,32,.06), 0 1px 1px rgba(11,18,32,.04);
+    --sh-shadow-md:  0 6px 20px -8px rgba(11,18,32,.18), 0 2px 6px rgba(11,18,32,.06);
+    --sh-shadow-lg:  0 18px 40px -12px rgba(11,18,32,.25), 0 6px 12px rgba(11,18,32,.08);
+    --sh-shadow-brand: 0 10px 30px -10px rgba(8,56,160,.4);
+
+    --sh-ease-out: cubic-bezier(.2,.8,.2,1);
+    --sh-dur: 200ms;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--sh-font-body);
+    color: var(--sh-ink);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    line-height: 1.5;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--sh-blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font-family: inherit; cursor: pointer; border: 0; background: none; }
+  :focus-visible { outline: 2px solid var(--sh-blue); outline-offset: 2px; border-radius: 4px; }
+
+  /* Skip link */
+  .skip { position: absolute; left: -9999px; top: 0; background: #fff; padding: 8px 12px; z-index: 200; }
+  .skip:focus { left: 12px; top: 12px; }
+
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* =========================================================
+     Buttons
+     ========================================================= */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 8px; font-weight: 600; font-size: 16px; line-height: 1;
+    padding: 16px 24px; border-radius: 10px;
+    border: 1px solid transparent;
+    transition: all 150ms var(--sh-ease-out);
+    text-decoration: none !important;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--sh-red); color: #fff; box-shadow: 0 10px 24px -10px rgba(240,40,40,.55); }
+  .btn-primary:hover { background: var(--sh-red-600); }
+  .btn-outline-white { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+  .btn-outline-white:hover { background: rgba(255,255,255,.08); border-color: #fff; }
+  .btn-blue { background: var(--sh-blue); color: #fff; box-shadow: var(--sh-shadow-brand); }
+  .btn-blue:hover { background: var(--sh-blue-600); }
+  .btn-lg { padding: 18px 28px; font-size: 17px; border-radius: 12px; }
+  .btn-block { width: 100%; }
+
+  /* Flag stripe */
+  .flag-stripe {
+    height: 8px;
+    background: repeating-linear-gradient(-45deg, var(--sh-red) 0 14px, var(--sh-red-700) 14px 28px);
+  }
+
+  /* =========================================================
+     Top bar
+     ========================================================= */
+  .topbar {
+    background: var(--sh-blue-700);
+    color: rgba(255,255,255,.92);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 10px 24px;
+    max-width: 1120px; margin: 0 auto;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .topbar-item { display: inline-flex; align-items: center; gap: 6px; }
+  .topbar-item i { width: 14px; height: 14px; opacity: .85; }
+  .topbar-phone {
+    color: #fff; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .topbar-phone:hover { color: #fff; text-decoration: underline; }
+  .topbar-phone i { color: var(--sh-red); width: 15px; height: 15px; }
+
+  /* =========================================================
+     Hero — light, warm, personal
+     ========================================================= */
+  .hero {
+    position: relative;
+    background: #fff;
+    color: var(--sh-ink);
+    overflow: hidden;
+    isolation: isolate;
+    border-bottom: 1px solid var(--sh-line-2);
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(700px 500px at 92% 8%, rgba(8,56,160,.07), transparent 60%),
+      radial-gradient(500px 400px at 0% 100%, rgba(240,40,40,.05), transparent 70%),
+      linear-gradient(180deg, #ffffff 0%, var(--sh-bg-soft) 100%);
+    z-index: -1;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(-45deg, rgba(8,56,160,.025) 0 2px, transparent 2px 16px);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .hero-inner {
+    padding: 56px 24px 72px;
+    max-width: 1120px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .hero-google-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #fff;
+    border: 1px solid var(--sh-line);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sh-ink);
+    margin-bottom: 24px;
+    box-shadow: var(--sh-shadow-sm);
+  }
+  .hero-google-badge .gg-mark {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid; place-items: center;
+    color: var(--sh-blue);
+  }
+  .hero-google-badge .gg-mark svg { width: 13px; height: 13px; }
+  .hero-google-badge .gg-stars {
+    color: #E8A300; letter-spacing: 1px; font-size: 12px;
+  }
+  .hero-google-badge .gg-stars span { color: var(--sh-ink-3); font-weight: 500; margin-left: 6px; }
+
+  .hero h1 {
+    font-family: var(--sh-font-display);
+    font-weight: 900;
+    font-size: clamp(40px, 6.4vw, 76px);
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    margin: 0 0 20px;
+    color: #fff;
+    text-wrap: balance;
+  }
+  .hero h1 { color: var(--sh-ink); }
+  .hero h1 .row1 { display: block; color: var(--sh-ink-3); font-size: 0.42em; font-weight: 700; letter-spacing: 0.02em; line-height: 1.2; margin-bottom: 14px; text-transform: uppercase; font-family: var(--sh-font-display); }
+  .hero h1 .row1 .accent { color: var(--sh-red); }
+  .hero h1 .accent-blue { color: var(--sh-blue); }
+  .hero h1 .accent-red  { color: var(--sh-red); }
+  .hero h1 .nowrap { white-space: nowrap; }
+
+  .hero-lead {
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--sh-ink-2);
+    margin: 0 0 32px;
+    max-width: 560px;
+  }
+  .hero-lead strong { color: var(--sh-ink); font-weight: 600; }
+
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-subnote {
+    margin-top: 22px;
+    font-size: 13px;
+    color: rgba(255,255,255,.6);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .hero-subnote i { width: 14px; height: 14px; }
+
+  /* Hero portrait card */
+  .hero-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--sh-line);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--sh-shadow-lg);
+  }
+  .hero-card::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+    height: 6px;
+    background: repeating-linear-gradient(-45deg, var(--sh-red) 0 10px, var(--sh-red-700) 10px 20px);
+    border-radius: 0 0 20px 20px;
+  }
+  .hero-portrait {
+    width: 100%;
+    aspect-ratio: 1 / 1.05;
+    border-radius: 14px;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 80% at 30% 25%, #1f3372 0%, #102052 55%, #0a1438 100%);
+    position: relative;
+    margin-bottom: 18px;
+  }
+  .hero-portrait img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+  }
+  /* Accreditation chip rail under portrait */
+  .cred-rail {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding-top: 14px;
+    margin-bottom: 14px;
+    border-top: 1px solid var(--sh-line-2);
+  }
+  .cred {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--sh-blue-50);
+    border: 1px solid var(--sh-blue-100);
+    color: var(--sh-blue-700);
+    font-family: var(--sh-font-display);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .cred i { width: 12px; height: 12px; color: var(--sh-red); stroke-width: 2.5; }
+
+  .hero-card-name {
+    font-family: var(--sh-font-display);
+    font-weight: 800;
+    font-size: 30px;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+    line-height: 1;
+    color: var(--sh-ink);
+    margin-bottom: 6px;
+  }
+  .hero-card-role {
+    font-size: 14px;
+    color: var(--sh-ink-3);
+    margin-bottom: 14px;
+  }
+  .hero-card-role .dot { color: var(--sh-red); margin: 0 6px; }
+  .hero-card-meta {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    padding-top: 14px;
+    border-top: 1px solid var(--sh-line-2);
+  }
+  .hero-card-meta a {
+    color: var(--sh-ink-2);
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .hero-card-meta a:hover { color: var(--sh-blue); text-decoration: none; }
+  .hero-card-meta i { width: 14px; height: 14px; color: var(--sh-red); }
+
+  /* =========================================================
+     Trust bar
+     ========================================================= */
+  .trust {
+    background: #fff;
+    border-bottom: 1px solid var(--sh-line);
+  }
+  .trust-inner {
+    max-width: 1120px; margin: 0 auto;
+    padding: 22px 24px;
+    display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-around;
+    gap: 24px;
+  }
+  .trust-item {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 14px; color: var(--sh-ink-2);
+    font-weight: 500;
+  }
+  .trust-item strong { color: var(--sh-ink); font-weight: 700; }
+  .trust-item .stars { color: #E8A300; letter-spacing: 1px; }
+  .trust-item i { width: 18px; height: 18px; color: var(--sh-blue); }
+  .trust-item .types {
+    display: inline-flex; gap: 6px;
+  }
+  .trust-item .pill {
+    font-family: var(--sh-font-display);
+    font-weight: 700; font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    background: var(--sh-blue-50);
+    color: var(--sh-blue);
+    border-radius: 999px;
+    border: 1px solid var(--sh-blue-100);
+  }
+
+  /* =========================================================
+     Section base
+     ========================================================= */
+  .section { padding: 88px 0; }
+  /* visual divider stripe between hero and trust bar */
+  .hero + .trust { border-top: 4px solid var(--sh-blue-700); }
+
+  .section-dark { background: var(--sh-blue-700); color: #fff; position: relative; overflow: hidden; }
+  .section-dark::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(-45deg, var(--sh-red) 0 10px, var(--sh-red-700) 10px 20px);
+  }
+  .section-soft { background: var(--sh-bg-soft); }
+
+  .section-head { max-width: 720px; margin: 0 auto 56px; text-align: center; }
+  .eyebrow {
+    font-family: var(--sh-font-display);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sh-red);
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+  .section-dark .eyebrow { color: #FF7373; }
+  .section-head h2 {
+    font-family: var(--sh-font-display);
+    font-weight: 900;
+    font-size: clamp(34px, 4.6vw, 56px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+    text-wrap: balance;
+  }
+  .section-head p {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--sh-ink-2);
+    margin: 0;
+  }
+  .section-dark .section-head p { color: rgba(255,255,255,.78); }
+
+  /* =========================================================
+     Why choose me — cards
+     ========================================================= */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .why {
+    background: #fff;
+    border: 1px solid var(--sh-line);
+    border-radius: 16px;
+    padding: 28px 26px;
+    transition: all 200ms var(--sh-ease-out);
+    position: relative;
+  }
+  .why:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sh-shadow-md);
+    border-color: var(--sh-blue-100);
+  }
+  .why-ico {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: var(--sh-blue-50);
+    color: var(--sh-blue);
+    display: grid; place-items: center;
+    margin-bottom: 22px;
+  }
+  .why-ico i { width: 26px; height: 26px; stroke-width: 2; }
+  .why h3 {
+    font-family: var(--sh-font-display);
+    font-weight: 800;
+    font-size: 22px;
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+    color: var(--sh-ink);
+  }
+  .why p {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--sh-ink-2);
+    margin: 0;
+  }
+
+  /* =========================================================
+     Problems (dark)
+     ========================================================= */
+  .problems-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .problem {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 16px;
+    padding: 26px 26px;
+    display: flex; gap: 18px;
+    transition: all 200ms var(--sh-ease-out);
+  }
+  .problem:hover {
+    background: rgba(255,255,255,.06);
+    border-color: rgba(255,255,255,.16);
+    transform: translateY(-2px);
+  }
+  .problem-ico {
+    flex-shrink: 0;
+    width: 46px; height: 46px;
+    border-radius: 10px;
+    background: rgba(240,40,40,.15);
+    color: #FF7373;
+    display: grid; place-items: center;
+    border: 1px solid rgba(240,40,40,.25);
+  }
+  .problem-ico i { width: 22px; height: 22px; stroke-width: 2; }
+  .problem h3 {
+    font-family: var(--sh-font-display);
+    font-weight: 800;
+    font-size: 21px;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+    color: #fff;
+  }
+  .problem p {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: rgba(255,255,255,.72);
+    margin: 0;
+  }
+
+  .problems-foot {
+    text-align: center;
+    margin-top: 48px;
+    color: rgba(255,255,255,.7);
+    font-size: 17px;
+  }
+  .problems-foot strong { color: #fff; font-weight: 600; }
+
+  /* =========================================================
+     Form section
+     ========================================================= */
+  .form-section {
+    background:
+      linear-gradient(180deg, var(--sh-bg-soft) 0%, #fff 100%);
+    padding: 96px 0;
+  }
+  .form-wrap {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .form-card {
+    background: #fff;
+    border: 1px solid var(--sh-line);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: var(--sh-shadow-md);
+    position: relative;
+  }
+  .form-card::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 5px;
+    background: repeating-linear-gradient(-45deg, var(--sh-red) 0 8px, var(--sh-red-700) 8px 16px);
+    border-radius: 20px 20px 0 0;
+  }
+  .form-head { text-align: center; margin-bottom: 28px; }
+  .form-head h2 {
+    font-family: var(--sh-font-display);
+    font-weight: 900;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin: 6px 0 12px;
+    color: var(--sh-ink);
+  }
+  .form-head p {
+    font-size: 16px;
+    color: var(--sh-ink-2);
+    margin: 0;
+    line-height: 1.5;
+  }
+  .fld { display: block; margin-bottom: 18px; }
+  .fld label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sh-ink);
+    margin-bottom: 6px;
+  }
+  .fld label .req { color: var(--sh-red); }
+  .fld label .opt { color: var(--sh-ink-3); font-weight: 400; }
+  .inp, .ta {
+    width: 100%;
+    font-family: var(--sh-font-body);
+    font-size: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--sh-line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--sh-ink);
+    transition: all 150ms;
+  }
+  .inp::placeholder, .ta::placeholder { color: var(--sh-ink-4); }
+  .inp:focus, .ta:focus {
+    outline: none;
+    border-color: var(--sh-blue);
+    box-shadow: 0 0 0 3px rgba(8,56,160,.15);
+  }
+  .ta { min-height: 110px; resize: vertical; line-height: 1.5; }
+  .form-fineprint {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--sh-ink-3);
+    margin-top: 14px;
+    line-height: 1.5;
+  }
+  .form-fineprint i { width: 12px; height: 12px; vertical-align: -1px; }
+
+  .form-error {
+    display: none;
+    background: var(--sh-red-50);
+    border: 1px solid var(--sh-red-100);
+    color: var(--sh-red-700);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+  .form-error.on { display: block; }
+  .form-error a { color: var(--sh-red-700); font-weight: 700; }
+
+  /* Success state */
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 8px 0 4px;
+  }
+  .form-success.on { display: block; }
+  .ty-seal {
+    width: 84px; height: 84px;
+    border-radius: 999px;
+    background: #E8F5EC;
+    color: var(--sh-success);
+    display: grid; place-items: center;
+    margin: 0 auto 20px;
+  }
+  .ty-seal i { width: 38px; height: 38px; stroke-width: 3; }
+  .form-success h2 {
+    font-family: var(--sh-font-display);
+    font-weight: 900;
+    font-size: 38px;
+    line-height: 1;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+    color: var(--sh-ink);
+  }
+  .form-success p {
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: var(--sh-ink-2);
+    margin: 0 auto 22px;
+    max-width: 440px;
+  }
+  .form-success .signed {
+    font-family: var(--sh-font-display);
+    font-weight: 700;
+    color: var(--sh-blue);
+    font-size: 17px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+  .form-success .ty-card {
+    margin-top: 22px;
+    background: var(--sh-blue-50);
+    border: 1px solid var(--sh-blue-100);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 14px;
+    color: var(--sh-blue-700);
+    text-align: left;
+  }
+  .form-success .ty-card i { color: var(--sh-blue); width: 18px; height: 18px; flex-shrink: 0; }
+  .form-success .ty-card a { color: var(--sh-blue-700); font-weight: 700; }
+
+  /* Spinner */
+  .spinner {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 700ms linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* =========================================================
+     Direct contact
+     ========================================================= */
+  .direct {
+    padding: 80px 0;
+    background: #fff;
+    border-top: 1px solid var(--sh-line-2);
+  }
+  .direct-inner { text-align: center; max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .direct h2 {
+    font-family: var(--sh-font-display);
+    font-weight: 900;
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+    color: var(--sh-ink);
+  }
+  .direct p {
+    color: var(--sh-ink-2);
+    font-size: 17px;
+    margin: 0 0 32px;
+    line-height: 1.5;
+  }
+  .direct-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .direct-card {
+    background: #fff;
+    border: 1px solid var(--sh-line);
+    border-radius: 14px;
+    padding: 24px;
+    transition: all 200ms var(--sh-ease-out);
+    text-align: left;
+    display: flex; align-items: center; gap: 16px;
+    color: var(--sh-ink);
+  }
+  .direct-card:hover {
+    text-decoration: none;
+    border-color: var(--sh-blue);
+    box-shadow: var(--sh-shadow-md);
+    transform: translateY(-2px);
+  }
+  .direct-card .ico {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    background: var(--sh-blue);
+    color: #fff;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .direct-card .ico i { width: 24px; height: 24px; stroke-width: 2; }
+  .direct-card .lbl {
+    font-family: var(--sh-font-display);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sh-ink-3);
+    margin-bottom: 2px;
+  }
+  .direct-card .val {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--sh-ink);
+    word-break: break-word;
+  }
+
+  /* =========================================================
+     Footer
+     ========================================================= */
+  .site-footer {
+    background: var(--sh-ink);
+    color: rgba(255,255,255,.72);
+    padding: 40px 0 32px;
+    font-size: 14px;
+    text-align: center;
+  }
+  .site-footer .footer-name {
+    font-family: var(--sh-font-display);
+    font-weight: 800;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .site-footer .footer-meta {
+    display: inline-flex; flex-wrap: wrap; justify-content: center;
+    gap: 6px 14px;
+    color: rgba(255,255,255,.6);
+    margin-bottom: 16px;
+  }
+  .site-footer .footer-meta .sep { color: rgba(255,255,255,.3); }
+  .site-footer .company-link {
+    display: inline-block;
+    margin-top: 4px;
+    color: rgba(255,255,255,.55);
+    font-size: 13px;
+  }
+  .site-footer .company-link:hover { color: #fff; text-decoration: none; }
+  .site-footer .copy {
+    margin-top: 18px;
+    color: rgba(255,255,255,.4);
+    font-size: 12px;
+  }
+
+  /* =========================================================
+     Sticky mobile call pill
+     ========================================================= */
+  .call-pill {
+    position: fixed;
+    bottom: 16px; right: 16px;
+    z-index: 60;
+    background: var(--sh-red);
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 15px;
+    box-shadow: 0 14px 36px rgba(240,40,40,.4);
+    display: none;
+    align-items: center; gap: 8px;
+  }
+  .call-pill:hover { background: var(--sh-red-600); text-decoration: none; }
+  .call-pill i { width: 18px; height: 18px; }
+
+  /* =========================================================
+     Reveal on scroll
+     ========================================================= */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--sh-ease-out), transform 600ms var(--sh-ease-out); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* =========================================================
+     Responsive
+     ========================================================= */
+  @media (max-width: 960px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 36px; padding: 44px 24px 56px; }
+    .hero-card { max-width: 420px; margin: 0 auto; width: 100%; }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .problems-grid { grid-template-columns: 1fr; }
+    .section { padding: 64px 0; }
+    .form-section { padding: 64px 0; }
+    .direct { padding: 56px 0; }
+  }
+  @media (max-width: 600px) {
+    .topbar-inner { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 20px; }
+    .topbar-left { gap: 14px; font-size: 12px; }
+    .hero-inner { padding: 36px 20px 48px; }
+    .hero h1 { font-size: clamp(38px, 9.5vw, 56px); }
+    .hero h1 .row1 { font-size: 0.4em; }
+    .hero-lead { font-size: 17px; }
+    .hero-ctas { flex-direction: column; align-items: stretch; }
+    .hero-ctas .btn { width: 100%; }
+    .why-grid { grid-template-columns: 1fr; gap: 14px; }
+    .why { padding: 24px; }
+    .trust-inner { flex-direction: column; gap: 14px; align-items: flex-start; }
+    .form-card { padding: 28px 22px; }
+    .form-head h2 { font-size: 32px; }
+    .direct-cards { grid-template-columns: 1fr; }
+    .call-pill { display: inline-flex; }
+    .container { padding: 0 20px; }
+    body { padding-bottom: 80px; } /* room for sticky pill */
+  }
+
+  /* Print */
+  @media print {
+    .call-pill, .hero-ctas, .form-card, .topbar { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#form">Skip to inspection form</a>
+
+<!-- ===================== TOP BAR ===================== -->
+<div class="topbar" role="contentinfo" aria-label="Service area and contact">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <span class="topbar-item"><i data-lucide="map-pin"></i> Lakeland, FL &amp; Central Florida</span>
+      <span class="topbar-item"><i data-lucide="shield-check"></i> Licensed &amp; Insured</span>
+    </div>
+    <a class="topbar-phone" href="tel:+18637013586" aria-label="Call Sligh at (863) 701-3586">
+      <i data-lucide="phone"></i> (863) 701-3586
+    </a>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" aria-label="Introduction">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-google-badge" role="img" aria-label="Google Guaranteed, 4.8 stars">
+        <span class="gg-mark" aria-hidden="true">
+          <!-- Google G mark, simplified -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path fill="#4285F4" d="M21.6 12.227c0-.71-.064-1.39-.184-2.045H12v3.868h5.39a4.605 4.605 0 0 1-2 3.022v2.51h3.235c1.89-1.74 2.975-4.305 2.975-7.355z"/>
+            <path fill="#34A853" d="M12 22c2.7 0 4.965-.895 6.62-2.418l-3.236-2.51c-.896.6-2.04.96-3.384.96-2.605 0-4.81-1.76-5.598-4.123H3.062v2.59A9.997 9.997 0 0 0 12 22z"/>
+            <path fill="#FBBC05" d="M6.402 13.91A6.018 6.018 0 0 1 6.09 12c0-.66.114-1.302.312-1.91V7.5H3.062A9.997 9.997 0 0 0 2 12c0 1.615.387 3.143 1.062 4.5l3.34-2.59z"/>
+            <path fill="#EA4335" d="M12 5.977c1.47 0 2.786.505 3.823 1.498l2.867-2.867C16.96 3.04 14.695 2 12 2 8.123 2 4.78 4.225 3.062 7.5l3.34 2.59C7.19 7.737 9.395 5.977 12 5.977z"/>
+          </svg>
+        </span>
+        Google Guaranteed
+        <span class="gg-stars" aria-hidden="true">★★★★★ <span>4.8</span></span>
+      </div>
+
+      <h1>
+        <span class="row1">Hey neighbor <span class="accent">—</span> I'm Sligh from Stronghold.</span>
+        <span style="display:block">Missing shingles?</span>
+        <span style="display:block"><span class="accent-blue" style="color: rgb(0, 5, 16)">Aging roof?</span> <span class="accent-red">—</span></span>
+        <span style="display:block">I can help.</span>
+      </h1>
+
+      <p class="hero-lead">
+        Most homeowners hesitate because dealing with your roof can be a headache, but my goal is to make this easy for you. Lifted shingles, storm wear, an aging roof — whatever it is, <strong>I'll come take a look for free, document it with photos, and tell you straight</strong> what (if anything) needs doing. No pressure, no pitch.
+      </p>
+
+      <div class="hero-ctas">
+        <a class="btn btn-primary btn-lg" href="#form">
+          Get Your Free Inspection
+          <i data-lucide="arrow-right" style="width:18px;height:18px"></i>
+        </a>
+        <a class="btn btn-blue btn-lg" href="tel:+18637013586">
+          <i data-lucide="phone" style="width:18px;height:18px"></i>
+          Call Me Direct
+        </a>
+      </div>
+
+      <div class="hero-subnote" style="color: var(--sh-ink-3);">
+        <i data-lucide="message-circle"></i>
+        Real human. Local number. Reply with whatever works for you.
+      </div>
+    </div>
+
+    <!-- Personal card -->
+    <aside class="hero-card" aria-label="About Sligh">
+      <div class="hero-portrait">
+        <img src="assets/sligh-portrait.jpg" alt="Sligh, roofing specialist at Stronghold Roofing" loading="eager" />
+      </div>
+      <div class="hero-card-name">Sligh</div>
+      <div class="hero-card-role">
+        Roofing Specialist <span class="dot">•</span> Stronghold Roofing
+      </div>
+      <div class="cred-rail" aria-label="Credentials">
+        <span class="cred"><i data-lucide="award"></i> GAF Master Elite</span>
+        <span class="cred"><i data-lucide="trophy"></i> President's Club</span>
+        <span class="cred"><i data-lucide="badge-check"></i> Google Guaranteed</span>
+      </div>
+      <div class="hero-card-meta">
+        <a href="tel:+18637013586"><i data-lucide="phone"></i> (863) 701-3586</a>
+        <a href="mailto:sligh@strongholdroofing.com"><i data-lucide="mail"></i> sligh@strongholdroofing.com</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===================== TRUST BAR ===================== -->
+<section class="trust" aria-label="Trust signals">
+  <div class="trust-inner">
+    <span class="trust-item">
+      <span class="stars" aria-hidden="true">★★★★★</span>
+      <span><strong>4.8</strong> on Google</span>
+    </span>
+    <span class="trust-item">
+      <i data-lucide="badge-check"></i>
+      <strong>Google Guaranteed</strong>
+    </span>
+    <span class="trust-item">
+      <i data-lucide="award"></i>
+      <strong>GAF Master Elite</strong>
+    </span>
+    <span class="trust-item">
+      <i data-lucide="trophy"></i>
+      <strong>President's Club</strong>
+    </span>
+    <span class="trust-item">
+      <i data-lucide="shield"></i>
+      Licensed &amp; Insured
+    </span>
+    <span class="trust-item">
+      <i data-lucide="home"></i>
+      Locally owned in Lakeland
+    </span>
+    <span class="trust-item">
+      <span class="types" aria-label="Roof types: Shingle, Metal, Tile, Flat">
+        <span class="pill">Shingle</span>
+        <span class="pill">Metal</span>
+        <span class="pill">Tile</span>
+        <span class="pill">Flat</span>
+      </span>
+    </span>
+  </div>
+</section>
+
+<!-- ===================== WHY CHOOSE ME ===================== -->
+<section class="section" aria-labelledby="why-h">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why homeowners pick up the phone</span>
+      <h2 id="why-h">Why homeowners choose me</h2>
+      <p>I'm not a call center. I'm one guy with a ladder, a camera, and a name on the line — backed by a real Lakeland team when you need work done.</p>
+    </div>
+
+    <div class="why-grid">
+      <article class="why reveal">
+        <div class="why-ico"><i data-lucide="binoculars"></i></div>
+        <h3>Free Roof Inspection</h3>
+        <p>I climb up, document everything with photos, and walk you through what I see — line by line, no jargon.</p>
+      </article>
+
+      <article class="why reveal">
+        <div class="why-ico"><i data-lucide="message-square-text"></i></div>
+        <h3>Straight Answers</h3>
+        <p>If your roof's fine, I'll tell you it's fine. If it needs work, I'll show you exactly why and what your options are.</p>
+      </article>
+
+      <article class="why reveal">
+        <div class="why-ico"><i data-lucide="credit-card"></i></div>
+        <h3>Financing Available</h3>
+        <p>Protect your home now, pay over time. We work with several lenders so you don't have to put the whole job on a card.</p>
+      </article>
+
+      <article class="why reveal">
+        <div class="why-ico"><i data-lucide="map-pin"></i></div>
+        <h3>Local to Lakeland</h3>
+        <p>I live here. I run into my customers at Publix. My reputation in this town is the only thing I'm really selling.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROBLEMS (DARK) ===================== -->
+<section class="section section-dark" aria-labelledby="prob-h">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">What I usually spot from the road</span>
+      <h2 id="prob-h">Is this your roof?</h2>
+      <p>Florida is brutal on roofs. Here are the four things I most commonly see — and why they matter before they turn into a real problem.</p>
+    </div>
+
+    <div class="problems-grid">
+      <article class="problem reveal">
+        <div class="problem-ico"><i data-lucide="wind"></i></div>
+        <div>
+          <h3>Missing or Lifted Shingles</h3>
+          <p>Wind and storm damage. A few lifted tabs today turn into a leaking ceiling next time it rains sideways.</p>
+        </div>
+      </article>
+
+      <article class="problem reveal">
+        <div class="problem-ico"><i data-lucide="calendar-clock"></i></div>
+        <div>
+          <h3>Roof is 12+ Years Old</h3>
+          <p>Florida insurers are dropping coverage on aging roofs — or jacking premiums until you fix it. Worth checking now.</p>
+        </div>
+      </article>
+
+      <article class="problem reveal">
+        <div class="problem-ico"><i data-lucide="droplets"></i></div>
+        <div>
+          <h3>Stains, Algae &amp; Wear</h3>
+          <p>That dark streaking isn't just cosmetic. Florida humidity speeds up shingle breakdown — and it's usually fixable.</p>
+        </div>
+      </article>
+
+      <article class="problem reveal">
+        <div class="problem-ico"><i data-lucide="file-warning"></i></div>
+        <div>
+          <h3>Insurance Renewal Headaches</h3>
+          <p>Non-renewals, premium spikes, "replace the roof or we drop you" letters. I've helped dozens of neighbors through it.</p>
+        </div>
+      </article>
+    </div>
+
+    <p class="problems-foot reveal">
+      <strong>Not sure?</strong> That's exactly what the free inspection is for.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== FORM ===================== -->
+<section class="form-section" id="form" aria-labelledby="form-h">
+  <div class="form-wrap">
+    <div class="form-card reveal">
+      <!-- LIVE FORM -->
+      <div id="form-live">
+        <div class="form-head">
+          <span class="eyebrow">Free · No pressure · ~30 seconds</span>
+          <h2 id="form-h">Get Your Free Inspection</h2>
+          <p>Drop your info and I'll text or call you back today to set up a time. Whatever's easier.</p>
+        </div>
+
+        <div class="form-error" id="form-err" role="alert">
+          Hmm, something went sideways on my end. Easiest fix —
+          <a href="tel:+18637013586">call or text me directly at (863) 701-3586</a>
+          and I'll get you on the schedule.
+        </div>
+
+        <form id="lead-form"
+              action="https://formspree.io/f/mnjlyalq"
+              method="POST"
+              novalidate>
+          <!-- Hidden fields -->
+          <input type="hidden" name="_subject" value="New Lead — Sligh from Stronghold" />
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+          <div class="fld">
+            <label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label>
+            <input class="inp" type="text" id="f-name" name="name" required
+                   autocomplete="name" placeholder="Pat Henderson" />
+          </div>
+
+          <div class="fld">
+            <label for="f-address">Property address <span class="req" aria-hidden="true">*</span></label>
+            <input class="inp" type="text" id="f-address" name="address" required
+                   autocomplete="street-address" placeholder="1820 E Edgewood Dr, Lakeland FL" />
+          </div>
+
+          <div class="fld">
+            <label for="f-phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+            <input class="inp" type="tel" id="f-phone" name="phone" required
+                   autocomplete="tel" inputmode="tel" placeholder="(863) ___-____" />
+          </div>
+
+          <div class="fld">
+            <label for="f-msg">What's going on with your roof? <span class="opt">(optional)</span></label>
+            <textarea class="ta" id="f-msg" name="message"
+                      placeholder="Saw a few missing shingles after the last storm…"></textarea>
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block" type="submit" id="submit-btn">
+            <span id="submit-label">Send it to Sligh</span>
+            <i data-lucide="arrow-right" id="submit-arrow" style="width:18px;height:18px"></i>
+          </button>
+        </form>
+
+        <p class="form-fineprint">
+          <i data-lucide="lock"></i>
+          Goes straight to my phone. Never sold, never spammed.
+        </p>
+      </div>
+
+      <!-- SUCCESS STATE -->
+      <div class="form-success" id="form-success" role="status" aria-live="polite">
+        <div class="ty-seal"><i data-lucide="check"></i></div>
+        <h2>Got it — talk soon.</h2>
+        <p id="success-msg">
+          Thanks <span id="success-name">for reaching out</span>. I'll give you a call or text within a few hours to lock in a time. If it's urgent, just call me direct at <a href="tel:+18637013586"><strong>(863) 701-3586</strong></a>.
+        </p>
+        <div class="signed">— Sligh</div>
+        <div class="ty-card">
+          <i data-lucide="message-square"></i>
+          <div>I'll reach out to <strong id="success-phone">your number</strong> shortly. Save it so you know it's me.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DIRECT CONTACT ===================== -->
+<section class="direct" aria-labelledby="direct-h">
+  <div class="direct-inner">
+    <span class="eyebrow">Old school works too</span>
+    <h2 id="direct-h">Rather just reach out directly?</h2>
+    <p>No form, no waiting — pick whichever's easier. I answer my own phone.</p>
+
+    <div class="direct-cards">
+      <a class="direct-card" href="tel:+18637013586">
+        <span class="ico"><i data-lucide="phone"></i></span>
+        <span>
+          <span class="lbl">Call or text</span>
+          <span class="val">(863) 701-3586</span>
+        </span>
+      </a>
+      <a class="direct-card" href="mailto:sligh@strongholdroofing.com?subject=Roof%20inspection%20question">
+        <span class="ico"><i data-lucide="mail"></i></span>
+        <span>
+          <span class="lbl">Email me</span>
+          <span class="val">sligh@strongholdroofing.com</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="flag-stripe" aria-hidden="true"></div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-name">Sligh from Stronghold Roofing</div>
+    <div class="footer-meta">
+      <span>Lakeland, FL</span>
+      <span class="sep">·</span>
+      <span>Licensed &amp; Insured</span>
+      <span class="sep">·</span>
+      <span>Locally owned &amp; operated</span>
+    </div>
+    <a class="company-link" href="https://strongholdroofing.com" target="_blank" rel="noopener">strongholdroofing.com →</a>
+    <div class="copy">© <span id="yr"></span> Stronghold Roofing &amp; Solar. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- ===================== STICKY MOBILE CALL ===================== -->
+<a class="call-pill" href="tel:+18637013586" aria-label="Call Sligh">
+  <i data-lucide="phone"></i> Call Sligh
+</a>
+
+<script>
+  // Lucide
+  if (window.lucide) lucide.createIcons();
+
+  // Year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Reveal-on-scroll
+  (function () {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(e => e.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(e => io.observe(e));
+  })();
+
+  // Smooth-scroll for in-page anchors
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // Move focus for a11y after scroll settles
+          setTimeout(() => {
+            const f = target.querySelector('input, h2, [tabindex]');
+            if (f) f.focus({ preventScroll: true });
+          }, 600);
+        }
+      }
+    });
+  });
+
+  // ============== Form submission (Formspree AJAX) ==============
+  (function () {
+    const form     = document.getElementById('lead-form');
+    const live     = document.getElementById('form-live');
+    const success  = document.getElementById('form-success');
+    const errBox   = document.getElementById('form-err');
+    const btn      = document.getElementById('submit-btn');
+    const btnLabel = document.getElementById('submit-label');
+    const btnArrow = document.getElementById('submit-arrow');
+
+    function setLoading(loading) {
+      btn.disabled = loading;
+      if (loading) {
+        btnLabel.textContent = 'Sending…';
+        btnArrow.outerHTML = '<span class="spinner" id="submit-arrow" aria-hidden="true"></span>';
+      } else {
+        btnLabel.textContent = 'Send it to Sligh';
+        const sp = document.getElementById('submit-arrow');
+        if (sp) sp.outerHTML = '<i data-lucide="arrow-right" id="submit-arrow" style="width:18px;height:18px"></i>';
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function showSuccess(data) {
+      const name = (data.get('name') || '').trim().split(/\s+/)[0];
+      const phone = (data.get('phone') || '').trim();
+      const nameEl = document.getElementById('success-name');
+      const phoneEl = document.getElementById('success-phone');
+      if (name) nameEl.textContent = ', ' + name;
+      else nameEl.textContent = ' for reaching out';
+      if (phone) phoneEl.textContent = phone;
+
+      live.style.display = 'none';
+      success.classList.add('on');
+      if (window.lucide) lucide.createIcons();
+
+      // Scroll to confirmation
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function showError() {
+      errBox.classList.add('on');
+      errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errBox.classList.remove('on');
+
+      // basic validation (browser also handles)
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      // honeypot
+      if (form.elements['_gotcha'] && form.elements['_gotcha'].value) {
+        showSuccess(new FormData(form)); // pretend, drop spam
+        return;
+      }
+
+      const data = new FormData(form);
+      setLoading(true);
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: data
+        });
+        if (res.ok) {
+          showSuccess(data);
+        } else {
+          // Try to read Formspree error
+          let msg = '';
+          try {
+            const json = await res.json();
+            msg = (json.errors || []).map(e => e.message).join(', ');
+          } catch (_) {}
+          console.warn('Form error:', msg || res.statusText);
+          showError();
+        }
+      } catch (err) {
+        console.warn('Network error', err);
+        showError();
+      } finally {
+        setLoading(false);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
